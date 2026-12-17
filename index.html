@@ -598,6 +598,7 @@ async function findWorkingModel(key,want,skip){
 async function gemini(input,opts={}){
   const key=getKey();if(!key)throw {code:'no_key',message:'chưa có API Key'};
   const body={contents:[{role:'user',parts:[{text:String(input)}]}],
+    systemInstruction:{parts:[{text:SYSRULE}]},
     generationConfig:{responseMimeType:'application/json',temperature:.4,maxOutputTokens:16384}};
   const GMODEL=opts.model||getModel();
   if(/^gemini-2\.5-/.test(GMODEL))body.generationConfig.thinkingConfig={thinkingBudget:opts.modelTier==='quick'?0:512};
@@ -620,6 +621,62 @@ async function gemini(input,opts={}){
   if(c.finishReason==='MAX_TOKENS')throw {code:'api',message:'câu trả lời bị cắt ngắn, hãy thử lại'};
   if(opts.onText)opts.onText({text});
   return {text};
+}
+
+/* ---------- Sửa lỗi chữ lạ Gemini chen vào câu tiếng Trung / tiếng Hàn ---------- */
+const SYSRULE='Quy tắc bắt buộc: mọi câu, từ, token tiếng Trung chỉ được viết bằng chữ Hán và dấu câu tiếng Trung, không chèn khoảng trắng giữa các chữ, không chen chữ Latin, pinyin hay tiếng Việt vào. Mọi câu, từ tiếng Hàn chỉ viết bằng Hangeul (khoảng trắng đúng chỗ), không chen chữ Latin hay tiếng Việt vào. Phiên âm và nghĩa chỉ đặt trong các trường riêng của chúng.';
+const ZPUN='\\p{Script=Han}，。！？、；：“”‘’《》（）…—';
+const zClean=s=>String(s).replace(new RegExp(`(?<=[${ZPUN}])[\\s\\u3000]+|[\\s\\u3000]+(?=[${ZPUN}])`,'gu'),'').trim();
+const BAD={zh:/[A-Za-zÀ-ỹ\uAC00-\uD7AF]/,ko:/[A-Za-zÀ-ỹ]/};
+function textRefs(d,kind){
+  const out=[],A=arr,add=(o,k,l,h,vi)=>{if(o&&typeof o[k]==='string'&&o[k])out.push({o,k,l,h:h||'',vi:vi||''})};
+  if(kind==='word'){
+    add(d,'query','zh',d.zh?.pinyin,d.vi);add(d.zh,'simplified','zh',d.zh?.pinyin,d.vi);add(d.zh,'traditional','zh',d.zh?.pinyin,d.vi);
+    add(d.ko,'hangeul','ko',d.ko?.roman,d.vi);
+    A(d.senses).forEach(x=>{A(x.related).forEach(r=>add(r,'word','zh'));A(x.examples).forEach(e=>{add(e,'zh','zh',e.py,e.vi);add(e,'ko','ko','',e.vi)})});
+    A(d.structures).forEach(x=>{const e=x.ex;if(e){add(e,'zh','zh',e.py,e.vi);add(e,'ko','ko','',e.vi)}});
+    A(d.colloc?.zh).forEach(c=>add(c,'w','zh',c.py,c.vi));A(d.colloc?.ko).forEach(c=>add(c,'w','ko','',c.vi));
+    A(d.grammar?.zh).forEach(g=>add(g,'e','zh',g.py,g.vi));A(d.grammar?.ko).forEach(g=>add(g,'e','ko','',g.vi));
+  }else if(kind==='zi'||kind==='ki'){
+    const l=kind==='zi'?'zh':'ko';
+    A(d.examples).forEach(e=>add(e,'t',l,e.p,e.vi));
+    A(d.colloc).forEach(c=>{add(c,'w',l,A(c.tokens).map(t=>t.p).filter(Boolean).join(' '),c.vi);A(c.tokens).forEach(t=>add(t,'t',l,t.p))});
+    A(d.related).forEach(r=>add(r,'w',l,r.p,r.vi));
+  }else if(kind==='tr'){
+    A(d.zh?.tokens).forEach(t=>add(t,'t','zh',t.p,t.vi));A(d.ko?.tokens).forEach(t=>add(t,'t','ko',t.p,t.vi));
+    A(d.words).forEach(w=>{add(w,'zh','zh',w.py,w.vi);add(w,'ko','ko',w.roman,w.vi)});
+  }
+  return out;
+}
+const fixPrompt=items=>`Các chuỗi tiếng Trung (l="zh") hoặc tiếng Hàn (l="ko") dưới đây bị lỗi: có chữ Latin, chữ tiếng Việt, mảnh pinyin hoặc ký tự lạ chen vào, hoặc mất chữ.
+Dựa vào phiên âm "h" và nghĩa "vi", viết lại từng chuỗi cho đúng: tiếng Trung chỉ gồm chữ Hán và dấu câu, không có khoảng trắng; tiếng Hàn chỉ gồm Hangeul và dấu câu. Giữ nguyên nội dung, chỉ sửa chỗ lỗi.
+Dữ liệu: ${JSON.stringify(items)}
+CHỈ trả về JSON hợp lệ: {"f":[{"i":0,"t":"chuỗi đã sửa"}]}`;
+async function fixData(d,kind){
+  if(!d||typeof d!=='object')return false;
+  let changed=false;const refs=textRefs(d,kind),bad=[];
+  for(const r of refs){
+    if(r.l==='zh'){const c=zClean(r.o[r.k]);if(c!==r.o[r.k]){r.o[r.k]=c;changed=true}}
+    if(BAD[r.l].test(r.o[r.k]))bad.push(r);
+  }
+  if(!bad.length)return changed;
+  const list=bad.slice(0,40);let fixed={};
+  if(hasKey()){
+    try{
+      const res=await sample(fixPrompt(list.map((r,i)=>({i,l:r.l,t:r.o[r.k],h:r.h,vi:r.vi}))),{modelTier:'quick'});
+      arr(parseJSON(res.text).f).forEach(x=>{if(typeof x?.t==='string')fixed[x.i]=x.t});
+    }catch(e){}
+  }
+  bad.forEach((r,i)=>{
+    let t=fixed[i]!=null?(r.l==='zh'?zClean(fixed[i]):String(fixed[i]).trim()):'';
+    if(fixed[i]!=null&&t===(r.l==='zh'?zClean(r.o[r.k]):String(r.o[r.k]).trim()))return; /* Gemini xác nhận chuỗi vốn đúng (vd KTV, iPhone) */
+    if(!t||BAD[r.l].test(t)){ /* không sửa được: bỏ phần chữ lạ */
+      t=String(r.o[r.k]).replace(r.l==='zh'?/[A-Za-zÀ-ỹ\uAC00-\uD7AF]+/g:/[A-Za-zÀ-ỹ]+/g,'');
+      t=r.l==='zh'?zClean(t):t.replace(/\s{2,}/g,' ').trim();
+    }
+    if(t&&t!==r.o[r.k]){r.o[r.k]=t;changed=true}
+  });
+  return changed;
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let toastT=0;
@@ -803,7 +860,7 @@ function openIdiom(type,q){
    <div class="db ${z?'dz':'dk'}" id="db"></div>`;
   document.body.classList.add('open');$('#dw').setAttribute('aria-hidden','false');$('#dcl').focus();
   const c=icache[type+':'+q];
-  if(c)idetail(c);else loadIdiom(it);
+  if(c){idetail(c);fixData(c,type).then(ch=>{if(ch){store('hh.icache',icache);if(dwItem===it)idetail(c)}})}else loadIdiom(it);
 }
 function closeDw(){document.body.classList.remove('open');$('#dw').setAttribute('aria-hidden','true');dwItem=null}
 async function loadIdiom(it){
@@ -813,6 +870,7 @@ async function loadIdiom(it){
   try{
     const r=await sample(iprompt(it),{modelTier:'default',onText:({text})=>{const s=$('#ist');if(s&&dwItem===it)s.textContent=`Gemini đang soạn chi tiết… đã nhận ${text.length.toLocaleString('vi-VN')} ký tự`}});
     const d=parseJSON(r.text);if(!arr(d.examples).length)throw {message:'thiếu ví dụ'};
+    {const s=$('#ist');if(s&&dwItem===it)s.textContent='Đang kiểm tra lỗi chữ…'}await fixData(d,it.type);
     icache[it.type+':'+it.q]=d;
     const ks=Object.keys(icache);if(ks.length>120){const k=ks.find(k=>!saved.some(s=>s.type+':'+s.q===k));if(k)delete icache[k]}
     store('hh.icache',icache);
@@ -915,13 +973,14 @@ async function lookup(q){
   $('#q').value=q;
   const kq=key(q);
   hist=[q,...hist.filter(h=>key(h)!==kq)].slice(0,12);store('hh.hist',hist);renderHist();
-  if(cache[kq]){render(cache[kq]);setStatus('');window.scrollTo({top:0});return}
+  if(cache[kq]){const c=cache[kq];render(c);setStatus('');window.scrollTo({top:0});fixData(c,'word').then(ch=>{if(ch){store('hh.cache',cache);if(cur===c)render(c)}});return}
   if(!hasKey()){setStatus('Chưa có Gemini API Key. Bấm Cài đặt để dán key; các từ đã tra trước đây vẫn xem được.',true);return}
   busy=true;$('#go').disabled=true;setStatus('Gemini đang soạn mục từ…');
   $('#out').innerHTML=Array.from({length:7},(_,i)=>`<div class="skel" style="width:${92-i*9}%"></div>`).join('');
   try{
     const r=await sample(prompt(q),{modelTier:'default',onText:({text})=>setStatus(`Gemini đang soạn mục từ… đã nhận ${text.length.toLocaleString('vi-VN')} ký tự`)});
     const d=parseJSON(r.text);if(!d.zh||!d.ko)throw {message:'thiếu dữ liệu'};
+    setStatus('Đang kiểm tra lỗi chữ…');await fixData(d,'word');
     cache[kq]=d;const ks=Object.keys(cache);if(ks.length>80){const k=ks.find(k=>!saved.some(s=>s.type==='word'&&s.q===k));if(k)delete cache[k]}
     store('hh.cache',cache);render(d);setStatus('');
   }catch(e){if(cur)render(cur);else $('#out').innerHTML='';setStatus(errMsg(e,'tra từ này'),true)}
@@ -977,13 +1036,14 @@ Phải có đủ cả ba khoá zh, ko, vi (khoá của ngôn ngữ nguồn chứ
 async function translate(){
   const t=$('#tx').value.trim();if(!t||tbusy)return;
   const src=$('#src').value,lv=$('#lv').value,zs=$('#zs').value,k=[src,lv,zs,t].join('|');
-  if(tcache[k]){trender(tcache[k]);tStatus('');return}
+  if(tcache[k]){const c=tcache[k];trender(c);tStatus('');fixData(c,'tr').then(ch=>{if(ch){store('hh.tcache',tcache);trender(c)}});return}
   if(!hasKey()){tStatus('Chưa có Gemini API Key. Bấm Cài đặt để dán key.',true);return}
   tbusy=true;$('#dg').disabled=true;tStatus('Gemini đang dịch…');
   $('#tout').innerHTML=Array.from({length:5},(_,i)=>`<div class="skel" style="width:${92-i*12}%"></div>`).join('');
   try{
     const r=await sample(tprompt(t,src,lv,zs),{modelTier:'default',onText:({text})=>tStatus(`Gemini đang dịch… đã nhận ${text.length.toLocaleString('vi-VN')} ký tự`)});
     const d=parseJSON(r.text);if(!d.zh||!d.ko||!d.vi)throw {message:'thiếu bản dịch'};
+    tStatus('Đang kiểm tra lỗi chữ…');await fixData(d,'tr');
     d.input=t;if(!['zh','ko','vi'].includes(d.src))d.src=src==='auto'?'vi':src;
     tcache[k]=d;thist=[k,...thist.filter(h=>h!==k)].slice(0,12);
     const ks=Object.keys(tcache);if(ks.length>40)delete tcache[ks.find(z=>!thist.includes(z))||ks[0]];
