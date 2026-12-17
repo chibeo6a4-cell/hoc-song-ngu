@@ -39,7 +39,7 @@ h3{font-size:17px;margin:0 0 8px}
 .side .note{color:rgba(255,255,255,.75);margin:auto 8px 0}
 main{padding:clamp(16px,2.6vw,32px);padding-left:max(clamp(16px,2.6vw,32px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,2.6vw,32px),env(safe-area-inset-right,0px))}
 .view{display:none;max-width:1240px;margin:0 auto}
-body[data-v=hom-nay] #v-hom-nay,body[data-v=tu-dien] #v-tu-dien,body[data-v=dich] #v-dich,body[data-v=so-tay] #v-so-tay{display:block}
+body[data-v=hom-nay] #v-hom-nay,body[data-v=tu-dien] #v-tu-dien,body[data-v=dich] #v-dich,body[data-v=so-tay] #v-so-tay,body[data-v=chu-han] #v-chu-han{display:block}
 .vh{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:16px}
 .vh p{margin:2px 0 0;color:var(--mute);font-size:15px}
 
@@ -281,7 +281,7 @@ details.rules ul{margin:6px 0 0;padding-left:20px}details.rules li{margin:4px 0}
  .app{grid-template-columns:minmax(0,1fr)}
  .side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;z-index:10;flex-direction:row;padding:4px 6px;padding-bottom:max(4px,env(safe-area-inset-bottom,0px));gap:0}
  .side .brand,.side .note{display:none}
- .nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:2px}
+ .nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:2px}
  .nav a,.nav .navb{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;justify-content:center;min-height:54px;text-align:center}
  .side .kst{display:none}
  .nav .navb .lg{display:none}.nav .navb .sh{display:inline}
@@ -298,6 +298,81 @@ details.rules ul{margin:6px 0 0;padding-left:20px}details.rules li{margin:4px 0}
  .tgrid{grid-template-columns:minmax(0,1fr)}.tin{position:static}
  .col li{grid-template-columns:minmax(0,1fr)}
 }
+
+/* chữ Hán + dễ nhầm */
+.cform{display:flex;gap:8px;flex-wrap:wrap;max-width:640px}
+.cform input{flex:1 1 220px;min-height:50px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font-size:18px}
+#cst{font-size:15px;min-height:1.4em;margin:6px 0 0;color:var(--mute)}
+.chead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-top:14px;background:var(--soft)}
+.chead .cbig{font-size:clamp(72px,9vw,104px);line-height:1;color:var(--zh);margin:0;font-weight:700}
+.chead .ctr{font-size:14px;color:var(--mute);margin:6px 0 0;text-align:center}
+.chead .r1{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:0}
+.chead .r1 b{font-size:22px}.chead .r1 .hvt{font-size:22px}
+.chead .r1 .kof{font-size:22px;color:var(--ko)}
+.chead .cmean{font-size:17px;margin:6px 0 0}
+.chead .crad{font-size:14px;color:var(--mute);margin:4px 0 0}
+.alts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.alts span{font-size:14px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
+.fw{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;align-content:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;position:relative;background:var(--bg)}
+.fw .fz,.fw .fk{display:flex;flex-direction:column;align-items:flex-start}
+.fw .fz button{font-size:24px;color:var(--zh);padding:0;min-height:0;line-height:1.3;text-align:start}
+.fw .fz button:hover{text-decoration:underline}
+.fw .fk span{font-size:22px;color:var(--ko);line-height:1.3}
+.fw small{font-size:13px;color:var(--mute)}
+.fw .fv{grid-column:1/-1;font-size:15px;padding-right:56px}
+.fw .fv b{color:var(--gold);font-size:13px;letter-spacing:.03em;margin-right:6px}
+.fw .fsv{position:absolute;top:8px;right:8px;border:1px solid var(--line);padding:0 10px;min-height:34px;font-size:13px;background:var(--bg)}
+.fw .fsv[aria-pressed=true]{background:var(--gold);color:light-dark(#fff,#1b1517);border-color:var(--gold)}
+.fw.warn{border-color:light-dark(#e7b8a8,#5a2e26);background:light-dark(#fff8f5,#1d1513)}
+.ffn{grid-column:1/-1;margin:6px 0 0;padding:8px 10px;border-radius:10px;background:var(--goldsoft);font-size:14px;display:grid;gap:2px}
+.ffn .h{font-weight:700;color:var(--gold);font-size:13px}
+.ffn .z::before{content:"Trung: ";font-weight:600;color:var(--zh)}
+.ffn .k::before{content:"Hàn: ";font-weight:600;color:var(--ko)}
+.ffn .v::before{content:"Việt: ";font-weight:600;color:var(--gold)}
+.ffn .nt{color:var(--mute)}
+.ffsec{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.ffsec>p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.cl{cursor:pointer;border-bottom:2px dotted currentColor}
+.cl:hover{background:var(--goldsoft)}
+.big .cl{border-bottom-width:3px}
+.ffw{margin-top:14px;border:1.5px solid light-dark(#e7b8a8,#5a2e26);border-radius:14px;padding:12px 16px;background:light-dark(#fff8f5,#1d1513)}
+.ffw h3{color:var(--zh);margin:0 0 4px}
+.ffw .ffn{background:none;padding:0}
+/* ôn tập */
+.bmode{display:flex;gap:6px;flex-wrap:wrap}
+.bmode button{border:1px solid var(--line);padding:0 14px;font-size:15px}
+.bmode button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+body:not(.rev) #rev,body.rev #book,body.rev #filt{display:none}
+#rev{max-width:640px;margin:14px auto 0}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.rbar select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:15px}
+.rprog{height:6px;border-radius:9px;background:var(--line);margin:10px 0 14px;overflow:hidden}
+.rprog i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.fc{border:1px solid var(--line);border-radius:20px;padding:26px 22px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;background:var(--bg);box-shadow:0 2px 0 var(--line)}
+.fc.zi{border-top:6px solid var(--red)}.fc.ki{border-top:6px solid var(--blue)}.fc.word{border-top:6px solid var(--gold)}
+.fc .ty{font-size:13px;font-weight:600;color:var(--mute);margin:0}
+.fc .fr{font-size:clamp(36px,6vw,56px);line-height:1.2;margin:4px 0;overflow-wrap:anywhere}
+.fc .fr .zhf{color:var(--zh)}.fc .fr .kof{color:var(--ko)}
+.fc.zi .fr{color:var(--zh)}.fc.ki .fr{color:var(--ko)}
+.fc .frv{font-size:clamp(22px,3.4vw,30px);line-height:1.35;margin:4px 0;max-width:24ch}
+.fc .bk2{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;display:grid;gap:4px;width:100%}
+.fc .bk2 p{margin:0}
+.fc .ph{font-size:18px;color:var(--mute)}
+.fc .hvv{font-weight:700;color:var(--gold);letter-spacing:.03em}
+.fc .mn{font-size:19px}
+.fc .lk{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.fc .lk button{border:1px solid var(--line);padding:0 12px;min-height:38px;font-size:14px}
+.racts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.racts button{border:1.5px solid var(--line);font-weight:600;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.racts button small{font-weight:400;font-size:12px;color:var(--mute)}
+.racts .g0{color:var(--zh)}.racts .g1{color:var(--gold)}.racts .g2{color:var(--t3)}
+.racts .flip{grid-column:1/-1;background:var(--red);border-color:var(--red);color:#fff}
+.rkeys{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
+.rdone{text-align:center;padding:36px 20px;border:1.5px dashed var(--line);border-radius:20px}
+.rdone p{margin:6px 0}.rdone .big2{font-size:22px;font-weight:700}
+.rcta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 6px;padding:10px 12px;border-radius:12px;background:var(--goldsoft)}
+.rcta b{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.skel{animation:none}#dw{transition:none}details.rules summary::after{transition:none}}
 </style>
 </head>
@@ -309,6 +384,7 @@ details.rules ul{margin:6px 0 0;padding-left:20px}details.rules li{margin:4px 0}
    <a href="#hom-nay" data-v="hom-nay"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hôm nay</a>
    <a href="#tu-dien" data-v="tu-dien"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>Từ điển</a>
    <a href="#dich" data-v="dich"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Dịch</a>
+   <a href="#chu-han" data-v="chu-han"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 8h8M12 8v9M8.5 12.5h7M9 17h6"/></svg>Chữ Hán</a>
    <a href="#so-tay" data-v="so-tay"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Sổ tay<span class="n" id="nb"></span></a>
    <button type="button" class="navb" data-set><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="lg">Cài đặt API Key</span><span class="sh">API Key</span></button>
   </nav>
@@ -338,6 +414,7 @@ details.rules ul{margin:6px 0 0;padding-left:20px}details.rules li{margin:4px 0}
     </div>
     <div class="panel">
      <h3>Mới lưu vào sổ tay</h3>
+     <div id="revcta"></div>
      <div class="mini" id="recent"></div>
     </div>
    </div>
@@ -374,11 +451,23 @@ details.rules ul{margin:6px 0 0;padding-left:20px}details.rules li{margin:4px 0}
    </div>
   </section>
 
+  <!-- Chữ Hán -->
+  <section class="view" id="v-chu-han" aria-label="Chữ Hán">
+   <div class="vh"><div><h2>Chữ Hán · gia đình từ</h2><p>Một chữ Hán, ba thứ tiếng: xem các từ Trung, Hàn, Việt cùng gốc và những từ dễ nhầm.</p></div></div>
+   <form class="cform" id="cf" autocomplete="off"><input id="cq" type="search" placeholder="学 · học · 학" aria-label="Chữ Hán, âm Hán Việt hoặc âm Hangeul"><button class="btn pri" type="submit">Xem chữ</button></form>
+   <div class="mini" id="chist"></div>
+   <p id="cst" role="status"></p>
+   <div id="cout"></div>
+   <div class="ffsec"><h2>Từ dễ nhầm Trung – Hàn</h2><p>Viết cùng chữ Hán nhưng nghĩa khác nhau giữa tiếng Trung và tiếng Hàn. Bấm chữ Trung để tra từ điển, bấm “Lưu” để đưa vào thẻ ôn tập.</p><div class="fgrid" id="ffl"></div></div>
+  </section>
+
   <!-- Sổ tay -->
   <section class="view" id="v-so-tay" aria-label="Sổ tay">
    <div class="vh"><div><h2>Sổ tay</h2><p>Từ vựng và thành ngữ bạn đã lưu. Sổ tay chỉ được lưu trên trình duyệt này.</p></div>
-    <div class="filt" id="filt"></div></div>
+    <div class="bmode" id="bmode"><button type="button" data-bm="list">Danh sách</button><button type="button" data-bm="rev">Ôn tập</button></div></div>
+   <div class="filt" id="filt"></div>
    <div class="book" id="book"></div>
+   <div id="rev"></div>
   </section>
  </main>
 </div>
@@ -552,7 +641,7 @@ let cur=null,tts=null,busy=false,view='hom-nay',filter='all',dayOff=0,pick=null,
 const say=(t,l,cls)=>`<button class="say ${cls||''}" type="button" data-say="${esc(t)}" data-lang="${l}" ${tts?'':'hidden'}>▶ Nghe</button>`;
 function showSay(){if(tts)document.querySelectorAll('.say').forEach(b=>b.hidden=false)}
 const isSaved=(type,q)=>saved.some(s=>s.type===type&&s.q===q);
-function persistSaved(){store('hh.saved',saved);$('#nb').textContent=saved.length||'';renderRecent();if(view==='so-tay')renderBook()}
+function persistSaved(){store('hh.saved',saved);$('#nb').textContent=saved.length||'';renderRecent();revCta();if(view==='so-tay')renderBook();if(view==='chu-han')syncCsave()}
 
 /* ---------- Gemini ---------- */
 const GKEY='hh.geminiKey',MKEY='hh.geminiModel',DEFMODEL='gemini-3.5-flash-lite';
@@ -642,6 +731,9 @@ function textRefs(d,kind){
     A(d.examples).forEach(e=>add(e,'t',l,e.p,e.vi));
     A(d.colloc).forEach(c=>{add(c,'w',l,A(c.tokens).map(t=>t.p).filter(Boolean).join(' '),c.vi);A(c.tokens).forEach(t=>add(t,'t',l,t.p))});
     A(d.related).forEach(r=>add(r,'w',l,r.p,r.vi));
+  }else if(kind==='ch'){
+    add(d,'char','zh',d.py,d.vi);add(d,'trad','zh',d.py,d.vi);add(d,'ko','ko',d.roman,d.vi);
+    A(d.words).forEach(w=>{add(w,'zh','zh',w.py,w.vi||w.zhvi);add(w,'ko','ko',w.roman,w.vi||w.kovi)});
   }else if(kind==='tr'){
     A(d.zh?.tokens).forEach(t=>add(t,'t','zh',t.p,t.vi));A(d.ko?.tokens).forEach(t=>add(t,'t','ko',t.p,t.vi));
     A(d.words).forEach(w=>{add(w,'zh','zh',w.py,w.vi);add(w,'ko','ko',w.roman,w.vi)});
@@ -931,7 +1023,7 @@ function render(d){
   const gr=(list,cls,f)=>arr(list).map(r=>`<div class="role ${cls}"><div class="r"><span class="pill">${esc(r.role)}</span><span class="pos">${esc(r.pos)}</span></div><p>${esc(r.note)}</p><p class="e ${f}">${glHTML(r.e,f==='zhf'?'zh':'ko')}</p>${r.py?`<p class="py">${esc(r.py)}</p>`:''}<p class="py">→ ${esc(r.vi)}</p></div>`).join('');
   $('#out').innerHTML=`
   <div class="hero">
-   <div class="hs zh"><p class="lang">Tiếng Trung</p><p class="big zhf">${esc(z.simplified)}</p>
+   <div class="hs zh"><p class="lang">Tiếng Trung</p><p class="big zhf">${charLinks(z.simplified)}</p>
     <div class="sub"><span>${esc(z.pinyin)}</span>${say(z.simplified,'zh')}</div>
     <p class="trad">Phồn thể: <span class="zhf">${esc(z.traditional||z.simplified)}</span></p>
     <div class="tags">${z.hsk?`<span class="tag lv">${esc(z.hsk)}</span>`:''}${z.hsk3?`<span class="tag">HSK 3.0: ${esc(z.hsk3)}</span>`:''}${arr(z.pos).map(p=>`<span class="tag">${esc(p)}</span>`).join('')}</div></div>
@@ -942,6 +1034,7 @@ function render(d){
     <p class="trad">${k.hanja?`Hán tự: <span class="zhf">${esc(k.hanja)}</span>`:'Từ thuần Hàn / ngoại lai'}</p>
     <div class="tags">${k.topik?`<span class="tag lv">${esc(k.topik)}</span>`:''}${arr(k.pos).map(p=>`<span class="tag">${esc(p)}</span>`).join('')}</div></div>
   </div>
+  ${ffBox(d)}
   <div class="sec" id="nghia"><h2>Nghĩa và ví dụ</h2>${senses}</div>
   <div class="duo">
    <div class="sec" id="cautruc"><h2>Cấu trúc thường gặp</h2>${structs}</div>
@@ -965,6 +1058,7 @@ CHỈ trả về một đối tượng JSON hợp lệ, không markdown, theo đ
 "colloc":{"zh":[{"w":"","py":"","vi":""}],"ko":[{"w":"","vi":""}]},
 "grammar":{"zh":[{"role":"Chủ ngữ/Vị ngữ/Tân ngữ/Định ngữ/Trạng ngữ/Bổ ngữ","pos":"vị trí trong câu","note":"giải thích ngắn","e":"câu ví dụ","py":"","vi":""}],
 "ko":[{"role":"tên thành phần (주어/서술어/목적어/관형어/부사어…)","pos":"vị trí trong câu","note":"","e":"","vi":""}]},
+"faux":"nếu từ Hán Hàn viết cùng chữ Hán có nghĩa khác hẳn từ tiếng Trung này (từ dễ nhầm), giải thích ngắn bằng tiếng Việt; nếu không thì để trống",
 "tip":"một nhận xét so sánh cách dùng giữa tiếng Trung và tiếng Hàn, chỉ ra chỗ dễ nhầm"}
 Yêu cầu: 2–4 nghĩa, mỗi nghĩa 1–2 ví dụ; 3–5 cấu trúc; 5–7 kết hợp từ cho mỗi ngôn ngữ; liệt kê mọi vai trò ngữ pháp thực sự có của từ ở mỗi ngôn ngữ. Câu ví dụ phải tự nhiên, đúng trình độ. Không bịa cấp HSK/TOPIK; nếu không chắc thì ghi "Không rõ".`}
 async function lookup(q){
@@ -1095,7 +1189,7 @@ document.addEventListener('click',e=>{
   if(t.id==='sv'&&cur){
     const q=key(cur.query||cur.zh.simplified);
     if(isSaved('word',q))saved=saved.filter(s=>!(s.type==='word'&&s.q===q));
-    else{saved.unshift({type:'word',q,zh:cur.zh.simplified,ko:cur.ko.hangeul,hv:cur.hanviet||'',at:Date.now()});if(!cache[q]){cache[q]=cur;store('hh.cache',cache)}}
+    else{saved.unshift({type:'word',q,zh:cur.zh.simplified,ko:cur.ko.hangeul,hv:cur.hanviet||'',vi:cur.vi||'',py:cur.zh.pinyin||'',roman:cur.ko.roman||'',at:Date.now()});if(!cache[q]){cache[q]=cur;store('hh.cache',cache)}}
     persistSaved();t.textContent=isSaved('word',q)?'✓ Đã lưu':'Lưu vào sổ tay';return}
   if(t.id==='dcl'||t.id==='scrim'){closeDw();return}
   if(t.id==='iretry'&&dwItem){loadIdiom(dwItem);return}
@@ -1122,13 +1216,196 @@ $('#rb').addEventListener('change',e=>{$('#tr').classList.toggle('nort',!e.targe
 
 function route(){
   const h=location.hash.slice(1);
-  if(!['hom-nay','tu-dien','dich','so-tay',''].includes(h))return;
+  if(!['hom-nay','tu-dien','dich','so-tay','chu-han',''].includes(h))return;
   view=h||'hom-nay';document.body.dataset.v=view;
   document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view));
-  if(view==='so-tay')renderBook();
+  if(view==='so-tay'){renderBook();setBmode(bmode)}
+  if(view==='chu-han'){renderFF();renderChist()}
   window.scrollTo({top:0});
 }
 addEventListener('hashchange',route);
+
+
+/* ---------- Từ dễ nhầm Trung – Hàn (danh sách có sẵn) ---------- */
+const FF=[
+['爱人','àiren','애인','aein','ÁI NHÂN','vợ hoặc chồng (cách gọi ở Trung Quốc đại lục)','người yêu','',''],
+['工夫','gōngfu','공부','gongbu','CÔNG PHU','thời gian rảnh, công sức (有工夫 = có thời gian)','việc học, học bài','công phu: tốn nhiều công sức',''],
+['新闻','xīnwén','신문','sinmun','TÂN VĂN','tin tức, thời sự','tờ báo','','Tờ báo trong tiếng Trung là 报纸.'],
+['汽车','qìchē','기차','gicha','KHÍ XA','ô tô','tàu hoả','','Ô tô trong tiếng Hàn là 자동차.'],
+['先生','xiānsheng','선생','seonsaeng','TIÊN SINH','ông, ngài; chồng','thầy cô giáo (선생님)','tiên sinh: ông, thầy (văn cổ)',''],
+['小心','xiǎoxīn','소심','sosim','TIỂU TÂM','cẩn thận, coi chừng','nhút nhát, hay lo, hẹp hòi (소심하다)','',''],
+['放学','fàngxué','방학','banghak','PHÓNG HỌC','tan học (hết giờ học trong ngày)','kỳ nghỉ hè, nghỉ đông của trường','',''],
+['工作','gōngzuò','공작','gongjak','CÔNG TÁC','làm việc, công việc','làm đồ thủ công; hoạt động ngầm, vận động (정치 공작)','công tác: công việc, đi công tác',''],
+['人间','rénjiān','인간','ingan','NHÂN GIAN','cõi đời, thế gian','con người','nhân gian: cõi đời',''],
+['东西','dōngxi','동서','dongseo','ĐÔNG TÂY','đồ vật, thứ (đọc dōngxī thì là phía đông và phía tây)','phương Đông và phương Tây','đông tây: phía đông và phía tây',''],
+['便宜','piányi','편의','pyeonui','TIỆN NGHI','rẻ','sự tiện lợi (편의점 = cửa hàng tiện lợi)','tiện nghi: đồ dùng tiện lợi',''],
+['结束','jiéshù','결속','gyeolsok','KẾT THÚC','kết thúc','đoàn kết, gắn bó; buộc chặt','kết thúc: chấm dứt',''],
+['告诉','gàosu','고소','goso','CÁO TỐ','nói cho biết','kiện, tố cáo (고소하다)','',''],
+['深刻','shēnkè','심각','simgak','THÂM KHẮC','sâu sắc','nghiêm trọng (심각하다)','',''],
+['点心','diǎnxin','점심','jeomsim','ĐIỂM TÂM','bánh ngọt, đồ điểm tâm','bữa trưa','điểm tâm: bữa ăn sáng nhẹ',''],
+['方便','fāngbiàn','방편','bangpyeon','PHƯƠNG TIỆN','tiện lợi','cách thức, phương kế','phương tiện: công cụ, xe cộ',''],
+['学院','xuéyuàn','학원','hagwon','HỌC VIỆN','học viện; khoa, trường thành viên của đại học','trung tâm học thêm, lò luyện','',''],
+['合同','hétong','합동','hapdong','HỢP ĐỒNG','hợp đồng','liên kết, cùng làm chung (합동 공연)','hợp đồng: văn bản thoả thuận',''],
+['野菜','yěcài','야채','yachae','DÃ THÁI','rau dại','rau (nói chung)','',''],
+['食堂','shítáng','식당','sikdang','THỰC ĐƯỜNG','nhà ăn tập thể, căng tin','quán ăn, nhà hàng nói chung','',''],
+['质问','zhìwèn','질문','jilmun','CHẤT VẤN','chất vấn, hỏi vặn','câu hỏi (bình thường)','chất vấn: hỏi vặn',''],
+['留念','liúniàn','유념','yunyeom','LƯU NIỆM','làm kỷ niệm','ghi nhớ, lưu ý (유념하다)','lưu niệm: làm kỷ niệm',''],
+['大家','dàjiā','대가','daega','ĐẠI GIA','mọi người','bậc thầy trong một lĩnh vực','đại gia: người rất giàu','']
+].map(a=>({zh:a[0],py:a[1],ko:a[2],roman:a[3],hv:a[4],zhvi:a[5],kovi:a[6],vivi:a[7],note:a[8],same:false}));
+const FFM=Object.fromEntries(FF.map(f=>[f.zh,f]));
+const ffNote=f=>`<div class="ffn"><span class="h">⚠ Dễ nhầm</span><span class="z">${esc(f.zhvi)}</span><span class="k">${esc(f.kovi)}</span>${f.vivi?`<span class="v">${esc(f.vivi)}</span>`:''}${f.note?`<span class="nt">${esc(f.note)}</span>`:''}</div>`;
+function ffBox(d){
+  const z=d.zh||{},f=FFM[z.simplified]||FFM[d.query];
+  if(f)return `<div class="ffw"><h3>Từ dễ nhầm: ${esc(f.zh)} ≠ ${esc(f.ko)}</h3>${ffNote(f)}</div>`;
+  if(d.faux&&String(d.faux).trim().length>3)return `<div class="ffw"><h3>Lưu ý từ dễ nhầm</h3><p style="margin:0">${esc(d.faux)}</p></div>`;
+  return '';
+}
+const charLinks=s=>[...String(s||'')].map(c=>/\p{Script=Han}/u.test(c)?`<span class="cl" role="button" tabindex="0" data-char="${esc(c)}" title="Xem gia đình chữ ${esc(c)}">${esc(c)}</span>`:esc(c)).join('');
+
+/* ---------- Thẻ từ dùng chung (gia đình chữ Hán + từ dễ nhầm) ---------- */
+const CW={};
+function fwCard(w){
+  CW[w.zh]=w;const sv=isSaved('word',key(w.zh)),warn=w.same===false;
+  return `<div class="fw${warn?' warn':''}">
+   <div class="fz"><button type="button" class="zhf" data-w="${esc(w.zh)}">${esc(w.zh)}</button><small>${esc(w.py)}</small></div>
+   <div class="fk"><span class="kof">${esc(w.ko||'—')}</span><small>${esc(w.roman||'')}</small></div>
+   <div class="fv">${w.hv?`<b>${esc(w.hv)}</b>`:''}${esc(w.vi||(warn?'':w.zhvi)||'')}</div>
+   ${warn?ffNote(w):''}
+   <button type="button" class="fsv" data-csave="${esc(w.zh)}" aria-pressed="${sv}">${sv?'✓ Đã lưu':'Lưu'}</button></div>`;
+}
+function syncCsave(){document.querySelectorAll('[data-csave]').forEach(b=>{const s=isSaved('word',key(b.dataset.csave));b.setAttribute('aria-pressed',s);b.textContent=s?'✓ Đã lưu':'Lưu'})}
+function toggleCsave(zh){
+  const w=CW[zh];if(!w)return;const q=key(zh);
+  if(isSaved('word',q))saved=saved.filter(s=>!(s.type==='word'&&s.q===q));
+  else saved.unshift({type:'word',q,zh:w.zh,ko:w.ko||'',hv:w.hv||'',vi:w.same===false?`Trung: ${w.zhvi||''} · Hàn: ${w.kovi||''}`:(w.vi||w.zhvi||''),py:w.py||'',roman:w.roman||'',at:Date.now()});
+  persistSaved();syncCsave();
+}
+const renderFF=()=>{const el=$('#ffl');if(!el.childElementCount)el.innerHTML=FF.map(fwCard).join('');else syncCsave()};
+
+/* ---------- Gia đình chữ Hán ---------- */
+let ccache=load('hh.ccache',{}),chist=load('hh.chist',[]),cbusy=false;
+const cStatus=(t,err)=>{const s=$('#cst');s.textContent=t;s.className=err?'err':''};
+function cprompt(q){return `Bạn là giáo viên chữ Hán cho người Việt đang học song song tiếng Trung và tiếng Hàn.
+Người dùng nhập: «${q}» (có thể là một chữ Hán, một âm Hán Việt như "học", hoặc một âm tiết Hangeul như "학"). Hãy chọn MỘT chữ Hán thông dụng nhất ứng với nó (nếu nhập nhiều chữ thì lấy chữ đầu tiên).
+CHỈ trả về JSON hợp lệ, không markdown:
+{"char":"chữ giản thể","trad":"chữ phồn thể (cũng là chữ Hán dùng trong tiếng Hàn)","py":"pinyin có dấu thanh","hv":"ÂM HÁN VIỆT VIẾT HOA","ko":"âm đọc Hangeul","roman":"Revised Romanization","hun":"cách gọi 훈음 kiểu 배울 학","vi":"nghĩa gốc của chữ bằng tiếng Việt","radical":"bộ thủ, vd 子 (bộ tử – con)",
+"alts":[{"char":"chữ Hán khác cũng khớp với âm người dùng nhập","hv":"","vi":""}],
+"words":[{"zh":"từ tiếng Trung giản thể chứa chữ này","py":"pinyin có dấu thanh","ko":"từ Hán Hàn cùng chữ Hán bằng Hangeul, để trống nếu tiếng Hàn không dùng","roman":"","hv":"ÂM HÁN VIỆT VIẾT HOA","vi":"nghĩa tiếng Việt chung","same":true,"zhvi":"nghĩa trong tiếng Trung","kovi":"nghĩa trong tiếng Hàn","note":""}]}
+Yêu cầu: 10–14 từ thông dụng (ưu tiên HSK 1–5, TOPIK I–II) có chứa chữ này, càng nhiều từ dùng được ở cả tiếng Trung và tiếng Hàn càng tốt.
+"same": true nếu nghĩa ở tiếng Trung và tiếng Hàn về cơ bản giống nhau; false nếu khác nhau đáng kể (từ dễ nhầm), khi đó ghi rõ "zhvi", "kovi" và giải thích ngắn trong "note". Nếu có, đưa 1–3 từ dễ nhầm như vậy, không bịa.
+"alts": chỉ điền khi người dùng nhập âm Hán Việt hoặc Hangeul và có nhiều chữ cùng âm (tối đa 5 chữ), không thì để mảng rỗng.`}
+function renderChist(){$('#chist').innerHTML=chist.length?chist.slice(0,12).map(c=>`<button type="button" class="zhf" data-char="${esc(c)}">${esc(c)}</button>`).join(''):''}
+function crender(d){
+  const w=arr(d.words);
+  $('#cout').innerHTML=`<div class="chead"><div><p class="cbig zhf">${esc(d.char)}</p>${d.trad&&d.trad!==d.char?`<p class="ctr">Phồn thể <span class="zhf">${esc(d.trad)}</span></p>`:''}</div>
+   <div><p class="r1"><b>${esc(d.py)}</b><span class="hvt">${esc(d.hv)}</span><span class="kof">${esc(d.ko)}</span><span class="note">${esc(d.roman)}${d.hun?' · <span class="kof">'+esc(d.hun)+'</span>':''}</span>${say(d.char,'zh')}</p>
+   <p class="cmean">${esc(d.vi)}</p>${d.radical?`<p class="crad">Bộ thủ: <span class="zhf">${esc(d.radical)}</span></p>`:''}
+   ${arr(d.alts).length?`<div class="alts"><span>Chữ khác cùng âm:</span>${arr(d.alts).map(a=>`<button type="button" class="chip" data-char="${esc(a.char)}"><span class="zhf">${esc(a.char)}</span> ${esc(a.hv)}${a.vi?' · '+esc(a.vi):''}</button>`).join('')}</div>`:''}</div></div>
+   <div class="sec" style="border:0;padding-bottom:0"><h2>Từ có chữ ${esc(d.char)}</h2><p class="note" style="margin-top:4px">${w.filter(x=>x.same===false).length?'Thẻ viền đỏ là từ dễ nhầm giữa tiếng Trung và tiếng Hàn. ':''}Bấm chữ Trung để tra từ điển.</p>
+   <div class="fgrid">${w.map(x=>fwCard({...x,vi:x.same===false?'':x.vi})).join('')}</div></div>`;
+  showSay();
+}
+async function charLookup(q){
+  q=String(q||'').trim();if(!q||cbusy)return;
+  if(view!=='chu-han')location.hash='chu-han';
+  $('#cq').value=q;const kq=key(q);
+  const hit=ccache[kq]||Object.values(ccache).find(d=>d.char===q||d.trad===q);
+  if(hit){crender(hit);cStatus('');pushChist(hit.char);return}
+  if(!(hasKey())){cStatus('Chưa có Gemini API Key. Bấm Cài đặt để dán key.',true);return}
+  cbusy=true;cStatus('Gemini đang tìm các từ cùng chữ Hán…');
+  $('#cout').innerHTML=Array.from({length:5},(_,i)=>`<div class="skel" style="width:${92-i*12}%"></div>`).join('');
+  try{
+    const r=await sample(cprompt(q),{modelTier:'default',onText:({text})=>cStatus(`Gemini đang tìm các từ cùng chữ Hán… đã nhận ${text.length.toLocaleString('vi-VN')} ký tự`)});
+    const d=parseJSON(r.text);if(!d.char||!arr(d.words).length)throw {message:'thiếu dữ liệu'};
+    cStatus('Đang kiểm tra lỗi chữ…');await fixData(d,'ch');
+    ccache[kq]=d;if(d.char!==q)ccache[key(d.char)]=d;
+    const ks=Object.keys(ccache);if(ks.length>80)delete ccache[ks[0]];
+    store('hh.ccache',ccache);crender(d);cStatus('');pushChist(d.char);
+  }catch(e){$('#cout').innerHTML='';cStatus(errMsg(e,'xem chữ này'),true)}
+  finally{cbusy=false}
+}
+function pushChist(c){chist=[c,...chist.filter(x=>x!==c)].slice(0,12);store('hh.chist',chist);renderChist()}
+
+/* ---------- Ôn tập (thẻ ghi nhớ, lặp lại ngắt quãng) ---------- */
+let srs=load('hh.srs',{}),bmode=load('hh.bmode','list'),rdir=load('hh.rdir','f'),rq=[],rdone=0,rflip=false,rtotal=0;
+const DAY=864e5,sid=s=>s.type+':'+s.q;
+const dayStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const isDue=s=>(srs[sid(s)]?.due||0)<=Date.now();
+const dueList=()=>saved.filter(isDue).sort((a,b)=>(srs[sid(a)]?.due||0)-(srs[sid(b)]?.due||0));
+function nextSt(st,g){
+  st={ivl:0,ease:2.5,reps:0,lapses:0,...st};const n={...st},now=Date.now();
+  if(g===0){n.reps=0;n.ivl=0;n.ease=Math.max(1.3,st.ease-.2);n.lapses++;n.due=now+10*6e4;return n}
+  if(g===1){n.ivl=st.ivl?Math.max(st.ivl+1,Math.round(st.ivl*1.2)):1;n.ease=Math.max(1.3,st.ease-.15)}
+  else n.ivl=st.reps===0?(st.ivl?Math.round(st.ivl*st.ease):1):st.reps===1?Math.max(3,st.ivl+1):Math.round(Math.max(st.ivl,1)*st.ease);
+  n.reps=st.reps+1;n.due=dayStart(now)+n.ivl*DAY+3*36e5;return n;
+}
+const ivlTxt=st=>st.ivl?(st.ivl===1?'1 ngày':st.ivl<30?st.ivl+' ngày':st.ivl<365?Math.round(st.ivl/30)+' tháng':Math.round(st.ivl/365)+' năm'):'10 phút';
+function cardData(s){
+  if(s.type==='word'){const c=cache[s.q]||{};return {zh:s.zh,ko:s.ko,py:s.py||c.zh?.pinyin||'',roman:s.roman||c.ko?.roman||'',hv:s.hv||c.hanviet||'',vi:s.vi||c.vi||''}}
+  return {t:s.t,p:s.p,hv:s.hv||'',h:s.h||'',vi:s.v||''};
+}
+function revCta(){
+  const n=dueList().length,el=$('#revcta');if(!el)return;
+  el.innerHTML=saved.length?`<div class="rcta"><span>${n?`Hôm nay có <b>${n}</b> thẻ cần ôn`:'Đã ôn xong các thẻ đến hạn hôm nay'}</span>${n?`<button type="button" class="btn pri" data-rev>Ôn ngay</button>`:''}</div>`:'';
+}
+function setBmode(m){
+  bmode=m;store('hh.bmode',m);document.body.classList.toggle('rev',m==='rev');
+  document.querySelectorAll('[data-bm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bm===m));
+  if(m==='rev'){rq=dueList().slice(0,40).map(sid);rtotal=rq.length;rdone=0;rflip=false;renderRev()}
+}
+function renderRev(){
+  const el=$('#rev');
+  if(!saved.length){el.innerHTML=`<div class="rdone"><p class="big2">Sổ tay đang trống</p><p>Lưu từ ở Từ điển, ở tab Chữ Hán hoặc thành ngữ ở Hôm nay, rồi quay lại đây để ôn.</p></div>`;return}
+  const items=Object.fromEntries(saved.map(s=>[sid(s),s]));
+  rq=rq.filter(id=>items[id]);
+  if(!rq.length){
+    const nx=saved.map(s=>srs[sid(s)]?.due||0).filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
+    el.innerHTML=`<div class="rdone"><p class="big2">${rdone?'Xong rồi! 🎉':'Không có thẻ nào đến hạn'}</p>${rdone?`<p>Bạn vừa ôn ${rdone} lượt.</p>`:''}<p class="note">${nx?'Lần ôn tới: '+(nx<dayStart(Date.now())+DAY?'hôm nay lúc '+new Date(nx).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):new Date(nx).toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric'})):''}</p>
+     <p style="margin-top:14px"><button type="button" class="btn" data-cram>Ôn thêm 10 thẻ ngẫu nhiên</button> <button type="button" class="btn" data-bm="list">Về danh sách</button></p></div>`;return}
+  const s=items[rq[0]],c=cardData(s),st=srs[sid(s)]||{},isW=s.type==='word',back=rdir==='b';
+  const lab=isW?'Từ vựng':s.type==='zi'?'Thành ngữ Trung':'Thành ngữ Hàn',neu=!st.reps&&!st.lapses;
+  const front=back?`<p class="frv">${esc(c.vi||'(chưa có nghĩa)')}</p>`:
+    isW?`<p class="fr"><span class="zhf">${esc(c.zh)}</span>${c.ko?` · <span class="kof">${esc(c.ko)}</span>`:''}</p>`:`<p class="fr ${s.type==='zi'?'zhf':'kof'}">${esc(c.t)}</p>`;
+  const reveal=isW?`${back?`<p class="fr" style="font-size:clamp(30px,5vw,44px)"><span class="zhf">${esc(c.zh)}</span>${c.ko?` · <span class="kof">${esc(c.ko)}</span>`:''}</p>`:''}
+     <p class="ph">${esc(c.py)}${c.roman?' · '+esc(c.roman):''}</p>${c.hv?`<p class="hvv">${esc(c.hv)}</p>`:''}${back?'':`<p class="mn">${esc(c.vi)}</p>`}`:
+    `${back?`<p class="fr ${s.type==='zi'?'zhf':'kof'}" style="font-size:clamp(30px,5vw,44px)">${esc(c.t)}</p>`:''}<p class="ph">${esc(c.p)}</p>${c.hv?`<p class="hvv">${esc(c.hv)}</p>`:''}${c.h?`<p class="zhf">${esc(c.h)}</p>`:''}${back?'':`<p class="mn">${esc(c.vi)}</p>`}`;
+  const sayT=isW?c.zh:c.t,sayL=s.type==='ki'?'ko':'zh';
+  const sb=(t,l,lb)=>`<button class="say" type="button" data-say="${esc(t)}" data-lang="${l}" ${tts?'':'hidden'}>▶ ${lb}</button>`;
+  const links=`<div class="lk">${sb(sayT,sayL,isW?'Nghe tiếng Trung':'Nghe')}${isW&&c.ko?sb(c.ko,'ko','Nghe tiếng Hàn'):''}${isW?`<button type="button" data-w="${esc(s.q)}">Mở từ điển</button>`:`<button type="button" data-open="${s.type}|${esc(s.q)}">Xem chi tiết</button>`}</div>`;
+  const pct=rtotal?Math.round(rdone/(rdone+rq.length)*100):0;
+  el.innerHTML=`<div class="rbar"><span>Còn <b>${rq.length}</b> thẻ${neu?' · thẻ mới':''}</span>
+    <label>Mặt trước <select id="rdir"><option value="f"${back?'':' selected'}>Chữ → nghĩa</option><option value="b"${back?' selected':''}>Nghĩa → chữ</option></select></label></div>
+   <div class="rprog"><i style="width:${pct}%"></i></div>
+   <div class="fc ${s.type}"><p class="ty">${lab}</p>${front}${rflip?`<div class="bk2">${reveal}${links}</div>`:''}</div>
+   <div class="racts">${rflip?[0,1,2].map(g=>`<button type="button" class="g${g}" data-grade="${g}">${['Quên','Hơi nhớ','Nhớ'][g]}<small>${ivlTxt(nextSt(st,g))}</small></button>`).join(''):`<button type="button" class="flip" data-rflip>Lật thẻ</button>`}</div>
+   <p class="rkeys">Phím tắt: Space để lật · 1 Quên · 2 Hơi nhớ · 3 Nhớ</p>`;
+  showSay();
+}
+function grade(g){
+  const id=rq[0];if(!id||!rflip)return;
+  srs[id]=nextSt(srs[id],g);store('hh.srs',srs);
+  rq.shift();rdone++;if(g===0)rq.push(id);
+  rflip=false;renderRev();revCta();
+}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const ch=t.closest('[data-char]');if(ch){e.preventDefault();charLookup(ch.dataset.char);return}
+  const cs=t.closest('[data-csave]');if(cs){toggleCsave(cs.dataset.csave);return}
+  const bm=t.closest('[data-bm]');if(bm){setBmode(bm.dataset.bm);return}
+  if(t.closest('[data-rev]')){location.hash='so-tay';setBmode('rev');return}
+  if(t.closest('[data-rflip]')){rflip=true;renderRev();return}
+  const gr=t.closest('[data-grade]');if(gr){grade(+gr.dataset.grade);return}
+  if(t.closest('[data-cram]')){rq=[...saved].sort(()=>Math.random()-.5).slice(0,10).map(sid);rtotal=rq.length;rdone=0;rflip=false;renderRev();return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='rdir'){rdir=e.target.value;store('hh.rdir',rdir);renderRev()}});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select'))return;
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-char][role=button]')){e.preventDefault();charLookup(e.target.dataset.char);return}
+  if(view!=='so-tay'||bmode!=='rev'||document.body.classList.contains('open')||!rq.length)return;
+  if((e.key===' '||e.key==='Enter')&&!rflip&&!e.target.closest('button')){e.preventDefault();rflip=true;renderRev();return}
+  if(rflip&&['1','2','3'].includes(e.key)){e.preventDefault();grade(+e.key-1)}
+});
+$('#cf').addEventListener('submit',e=>{e.preventDefault();charLookup($('#cq').value)});
 
 /* ---------- Khởi động ---------- */
 if(!cache[key('准备')])cache[key('准备')]=SAMPLE;
